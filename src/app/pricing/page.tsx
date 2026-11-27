@@ -47,16 +47,16 @@ export default function PricingPage() {
                     <div className="absolute inset-0 overflow-hidden rounded-[2rem]">
                       <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-500/40 blur-3xl" />
                     </div>
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 px-4 py-1 text-xs font-semibold text-white shadow-lg">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 px-4 py-1 text-xs font-bold text-white shadow-lg">
                       Most popular
                     </span>
                   </>
                 )}
                 <div className="relative flex flex-1 flex-col">
-                  <p className={`text-lg font-semibold ${p.highlighted ? "text-white" : "text-navy-900"}`}>{p.name}</p>
+                  <p className={`text-lg font-bold ${p.highlighted ? "text-white" : "text-navy-900"}`}>{p.name}</p>
                   <p className={`text-sm ${p.highlighted ? "text-slate-400" : "text-slate-500"}`}>{p.note}</p>
                   <p className={`mt-6 flex items-end gap-1.5 ${p.highlighted ? "text-white" : "text-navy-900"}`}>
-                    <span className="text-5xl font-semibold tracking-tight">{p.price}</span>
+                    <span className="text-5xl font-extrabold tracking-tight">{p.price}</span>
                     <span className={`pb-1.5 text-sm ${p.highlighted ? "text-slate-400" : "text-slate-500"}`}>starting</span>
                   </p>
                   <ul className={`mt-7 flex-1 space-y-3 text-sm ${p.highlighted ? "text-slate-300" : "text-slate-600"}`}>
@@ -92,7 +92,7 @@ export default function PricingPage() {
                     <s.icon className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="font-semibold text-navy-900">{s.title}</p>
+                    <p className="font-bold text-navy-900">{s.title}</p>
                     <p className="hidden text-sm text-slate-500 sm:block">
                       {s.features
                         .map((f) => f.title)
@@ -104,7 +104,7 @@ export default function PricingPage() {
                 <div className="flex shrink-0 items-center gap-4">
                   <p className="text-right">
                     <span className="block text-xs text-slate-500">from</span>
-                    <span className="text-xl font-semibold text-navy-900">{s.startingPrice}</span>
+                    <span className="text-xl font-extrabold text-navy-900">{s.startingPrice}</span>
                   </p>
                   <ArrowRight className="hidden h-5 w-5 text-slate-300 transition group-hover:translate-x-1 group-hover:text-brand-500 sm:block" />
                 </div>

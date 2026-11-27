@@ -41,7 +41,7 @@ export default function Footer() {
           <div>
             <Logo light />
             <p className="mt-5 max-w-sm text-sm leading-relaxed">{site.description}</p>
-            <p className="mt-5 text-xs font-semibold tracking-[0.35em] text-cyan-300">{site.tagline.toUpperCase()}</p>
+            <p className="mt-5 text-xs font-bold tracking-[0.35em] text-cyan-300">{site.tagline.toUpperCase()}</p>
             <div className="mt-6 flex gap-2.5">
               {(["facebook", "instagram", "linkedin"] as const).map((k) => (
                 <a
@@ -57,7 +57,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-white">Services</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-white">Services</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-white">Company</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-white">Company</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {[
                 ["/about", "About Us"],
@@ -90,7 +90,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-white">Office hours</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-white">Office hours</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {site.hours.map((h) => (
                 <li key={h.days} className="flex items-start gap-2.5">

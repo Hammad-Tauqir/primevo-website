@@ -43,13 +43,13 @@ export default function Home() {
           <div>
             <Reveal immediate>
               <span className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-navy-900 shadow-sm ring-1 ring-slate-200">
-                <span className="rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-semibold text-white">New</span>
+                <span className="rounded-full bg-brand-500 px-2.5 py-0.5 text-xs font-bold text-white">New</span>
                 {new Date().getFullYear() + 1} tax season appointments now open
               </span>
             </Reveal>
             <Reveal immediate delay={80}>
               <h1 className="h-hero mt-7 text-navy-900">
-                Personal &amp; Business <Accent>Solutions</Accent>
+                Personal&nbsp;&amp; Business Solutions
               </h1>
             </Reveal>
             <Reveal immediate delay={160}>
@@ -94,7 +94,7 @@ export default function Home() {
               <div>
                 <div className="flex items-center gap-2">
                   <Stars />
-                  <span className="text-sm font-semibold text-navy-900">4.9/5</span>
+                  <span className="text-sm font-bold text-navy-900">4.9/5</span>
                 </div>
                 <p className="text-sm text-slate-500">Trusted by 1,500+ clients</p>
               </div>
@@ -124,7 +124,7 @@ export default function Home() {
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <span className="leading-tight">
-                <span className="block text-sm font-semibold text-navy-900">IRS Authorized</span>
+                <span className="block text-sm font-bold text-navy-900">IRS Authorized</span>
                 <span className="block text-xs text-slate-500">e-file Provider</span>
               </span>
             </div>
@@ -137,7 +137,7 @@ export default function Home() {
                 </span>
                 <div>
                   <p className="text-xs font-medium text-slate-500">Average refund secured</p>
-                  <p className="text-2xl font-semibold tracking-tight text-navy-900">$3,482</p>
+                  <p className="text-2xl font-extrabold tracking-tight text-navy-900">$3,482</p>
                 </div>
               </div>
               <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium text-slate-600">
@@ -179,7 +179,7 @@ export default function Home() {
                 <Image src={tax.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950 from-35% via-navy-950/70 via-60% to-transparent" />
                 <div className="relative">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-300 ring-1 ring-white/20 backdrop-blur">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-cyan-300 ring-1 ring-white/20 backdrop-blur">
                     <tax.icon className="h-3.5 w-3.5" /> Most popular
                   </span>
                   <h3 className="h-section mt-4 text-white">{tax.title}</h3>
@@ -193,7 +193,7 @@ export default function Home() {
                   </ul>
                   <div className="mt-8 flex items-center justify-between">
                     <p className="text-sm text-slate-300">
-                      Starting at <span className="text-2xl font-semibold text-white">{tax.startingPrice}</span>
+                      Starting at <span className="text-2xl font-extrabold text-white">{tax.startingPrice}</span>
                     </p>
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy-900 transition group-hover:rotate-45">
                       <ArrowUpRight className="h-5 w-5" />
@@ -220,7 +220,7 @@ export default function Home() {
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="h-card text-navy-900">{s.title}</h3>
                     <p className="t-body mt-2 flex-1 text-slate-600">{s.tagline}</p>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-500">
                       From {s.startingPrice} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                     </span>
                   </div>
@@ -303,7 +303,7 @@ export default function Home() {
           <div className="relative grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 80} className="text-center">
-                <p className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+                <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                   <CountUp value={s.value} />
                 </p>
                 <p className="mt-2 text-sm font-medium text-blue-100/80">{s.label}</p>
@@ -326,7 +326,7 @@ export default function Home() {
               </div>
             </div>
             <div className="card-glass absolute -left-4 top-8 rounded-2xl px-5 py-4 sm:-left-8">
-              <p className="text-4xl font-semibold text-navy-900">10+</p>
+              <p className="text-4xl font-extrabold text-navy-900">10+</p>
               <p className="text-sm font-medium text-slate-500">Years of experience</p>
             </div>
           </Reveal>
@@ -379,7 +379,7 @@ export default function Home() {
               <Reveal key={step.title} delay={i * 120} className="relative text-center">
                 <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-500 to-cyan-500 text-white shadow-xl shadow-brand-500/30">
                   <step.icon className="h-8 w-8" />
-                  <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-semibold text-navy-900">
+                  <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-extrabold text-navy-900">
                     {i + 1}
                   </span>
                 </div>
@@ -416,16 +416,16 @@ export default function Home() {
                     <div className="absolute inset-0 overflow-hidden rounded-[2rem]">
                       <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-500/40 blur-3xl" />
                     </div>
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 px-4 py-1 text-xs font-semibold text-white shadow-lg">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 px-4 py-1 text-xs font-bold text-white shadow-lg">
                       Most popular
                     </span>
                   </>
                 )}
                 <div className="relative flex flex-1 flex-col">
-                  <p className={`text-lg font-semibold ${p.highlighted ? "text-white" : "text-navy-900"}`}>{p.name}</p>
+                  <p className={`text-lg font-bold ${p.highlighted ? "text-white" : "text-navy-900"}`}>{p.name}</p>
                   <p className={`text-sm ${p.highlighted ? "text-slate-400" : "text-slate-500"}`}>{p.note}</p>
                   <p className={`mt-6 flex items-end gap-1.5 ${p.highlighted ? "text-white" : "text-navy-900"}`}>
-                    <span className="text-5xl font-semibold tracking-tight">{p.price}</span>
+                    <span className="text-5xl font-extrabold tracking-tight">{p.price}</span>
                     <span className={`pb-1.5 text-sm ${p.highlighted ? "text-slate-400" : "text-slate-500"}`}>starting</span>
                   </p>
                   <ul className={`mt-7 flex-1 space-y-3 text-sm ${p.highlighted ? "text-slate-300" : "text-slate-600"}`}>
@@ -443,7 +443,7 @@ export default function Home() {
             ))}
           </div>
           <Reveal className="mt-10 text-center">
-            <Link href="/pricing" className="inline-flex items-center gap-1.5 font-semibold text-brand-500 hover:underline">
+            <Link href="/pricing" className="inline-flex items-center gap-1.5 font-bold text-brand-500 hover:underline">
               See pricing for all services <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>

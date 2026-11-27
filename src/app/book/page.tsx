@@ -71,7 +71,7 @@ export default async function BookPage({ searchParams }: Props) {
               <div className="mt-5 flex items-center gap-3">
                 <Image src={quote.avatar} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
                 <div>
-                  <p className="text-sm font-semibold text-navy-900">{quote.name}</p>
+                  <p className="text-sm font-bold text-navy-900">{quote.name}</p>
                   <p className="text-xs text-slate-500">{quote.role}</p>
                 </div>
               </div>

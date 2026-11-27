@@ -35,7 +35,7 @@ export default function DeadlineBanner() {
               {/* Short on phones, full sentence from sm: up */}
               <span className="sm:hidden">Tax deadline:</span>
               <span className="hidden sm:inline">Tax deadline April 15, {info.year} —</span>{" "}
-              <span className="font-semibold text-white">{info.days} days left</span>
+              <span className="font-bold text-white">{info.days} days left</span>
             </>
           ) : (
             <>

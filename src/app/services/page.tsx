@@ -42,13 +42,13 @@ export default function ServicesPage() {
                   </span>
                   <span>
                     <span className="block text-xs text-slate-500">Starting at</span>
-                    <span className="block text-xl font-semibold text-navy-900">{s.startingPrice}</span>
+                    <span className="block text-xl font-extrabold text-navy-900">{s.startingPrice}</span>
                   </span>
                 </div>
               </Reveal>
 
               <Reveal delay={120}>
-                <p className="text-sm font-semibold tracking-widest text-brand-500">0{i + 1} — SERVICE</p>
+                <p className="text-sm font-extrabold tracking-widest text-brand-500">0{i + 1} — SERVICE</p>
                 <h2 className="h-section mt-3 text-navy-900">{s.title}</h2>
                 <p className="t-lead mt-2 font-medium text-brand-500">{s.tagline}</p>
                 <p className="t-lead mt-4 text-slate-600">{s.description}</p>

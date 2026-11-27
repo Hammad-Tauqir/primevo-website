@@ -76,13 +76,14 @@ body {
 }
 
 /* ---------- Type system ----------
-   ONE font, ONE weight (600) for every heading; ONE regular weight for every description.
+   ONE font, ONE bold weight (800) and one colour for every heading, start to end.
+   No mixed styles inside a heading (no italic, no gradient words).
    Only the size changes with the level. Use these instead of one-off size and weight classes.
 
    h-hero     home page headline
    h-page     page title (inner pages)
    h-section  section title
-   h-block    panel / large card title
+   h-block    panel or large card title
    h-card     small card title
    t-lead     description under a page or section title
    t-body     description inside a card
@@ -93,47 +94,48 @@ body {
   .h-section,
   .h-block,
   .h-card {
-    font-weight: 600;
-    letter-spacing: -0.022em;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance; /* no single word left alone on the last line */
   }
   .h-hero {
-    font-size: 2.75rem;
-    line-height: 1.08;
+    font-size: 3rem;
+    line-height: 1.04;
   }
   .h-page {
     font-size: 2.25rem;
-    line-height: 1.1;
+    line-height: 1.06;
   }
   .h-section {
-    font-size: 1.875rem;
-    line-height: 1.15;
+    font-size: 2.125rem;
+    line-height: 1.1;
   }
   .h-block {
     font-size: 1.5rem;
-    line-height: 1.25;
+    line-height: 1.2;
   }
   .h-card {
     font-size: 1.125rem;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
   }
   @media (min-width: 640px) {
     .h-hero {
-      font-size: 3.5rem;
+      font-size: 3.75rem;
     }
     .h-page {
-      font-size: 3rem;
+      font-size: 3.25rem;
     }
     .h-section {
-      font-size: 2.375rem;
+      font-size: 2.75rem;
     }
   }
   @media (min-width: 1024px) {
     .h-hero {
-      font-size: 4.25rem;
+      font-size: 4.5rem;
     }
     .h-page {
-      font-size: 3.5rem;
+      font-size: 3.75rem;
     }
   }
 
@@ -266,9 +268,9 @@ details > summary::-webkit-details-marker {
 
 /* ---------- Long-form content (blog + legal) ---------- */
 .prose-content h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.022em;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--color-navy-900);
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;

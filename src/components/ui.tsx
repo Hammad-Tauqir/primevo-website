@@ -12,7 +12,7 @@ import { testimonials, trustItems } from "@/data/content";
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${
+      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${
         dark ? "bg-white/10 text-cyan-300 ring-1 ring-white/15" : "bg-ice-100 text-brand-500 ring-1 ring-brand-500/15"
       }`}
     >
@@ -212,7 +212,7 @@ function FAQItem({ item, open = false }: { item: FAQ; open?: boolean }) {
       open={open}
       className="group rounded-2xl bg-white ring-1 ring-slate-200 transition hover:ring-brand-500/40 open:shadow-xl open:shadow-navy-900/[0.06] open:ring-brand-500/40"
     >
-      <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-[1.02rem] font-semibold text-navy-900 sm:px-6">
+      <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-[1.02rem] font-bold text-navy-900 sm:px-6">
         {item.q}
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ice-100 text-brand-500 transition duration-300 group-open:rotate-45 group-open:bg-brand-500 group-open:text-white">
           <Plus className="h-4 w-4" />
@@ -269,7 +269,7 @@ export function Testimonials() {
             subtitle="Individuals, families and business owners trust Primevo with the paperwork that matters most."
           />
           <Reveal delay={100} className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-5xl font-semibold text-navy-900">4.9</p>
+            <p className="text-5xl font-extrabold text-navy-900">4.9</p>
             <div>
               <Stars />
               <p className="mt-1 text-sm text-slate-500">Based on 200+ Google reviews</p>
@@ -290,7 +290,7 @@ export function Testimonials() {
               <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
                 <Image src={t.avatar} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
                 <span>
-                  <span className="block font-semibold text-navy-900">{t.name}</span>
+                  <span className="block font-bold text-navy-900">{t.name}</span>
                   <span className="block text-sm text-slate-500">{t.role}</span>
                 </span>
               </figcaption>

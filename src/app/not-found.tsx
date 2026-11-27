@@ -7,7 +7,7 @@ export default function NotFound() {
     <section className="relative overflow-hidden bg-gradient-to-b from-ice-50 to-white">
       <div className="bg-grid mask-radial absolute inset-0" />
       <div className="relative mx-auto flex min-h-[80vh] max-w-xl flex-col items-center justify-center px-6 pb-20 pt-36 text-center">
-        <p className="text-8xl font-semibold tracking-tight text-navy-900">
+        <p className="text-8xl font-extrabold tracking-tight text-navy-900">
           4<Accent>0</Accent>4
         </p>
         <h1 className="h-block mt-4 text-navy-900">Page not found</h1>

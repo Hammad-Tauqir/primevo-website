@@ -70,14 +70,14 @@ export default function Navbar() {
                               <s.icon className="h-5 w-5" />
                             </span>
                             <span>
-                              <span className="block text-sm font-semibold text-navy-900">{s.title}</span>
+                              <span className="block text-sm font-bold text-navy-900">{s.title}</span>
                               <span className="mt-0.5 block text-xs leading-snug text-slate-500">{s.tagline}</span>
                             </span>
                           </Link>
                         ))}
                         <Link
                           href="/services"
-                          className="flex items-center gap-2 rounded-2xl p-3 text-sm font-semibold text-brand-500 hover:bg-ice-50"
+                          className="flex items-center gap-2 rounded-2xl p-3 text-sm font-bold text-brand-500 hover:bg-ice-50"
                         >
                           View all services <ArrowRight className="h-4 w-4" />
                         </Link>
@@ -88,8 +88,8 @@ export default function Navbar() {
                       >
                         <Image src="/images/tax-forms.jpg" alt="" fill sizes="320px" className="object-cover" />
                         <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
-                        <span className="relative text-xs font-semibold uppercase tracking-widest text-cyan-300">Tax season</span>
-                        <span className="relative mt-1 text-lg font-semibold leading-snug text-white">
+                        <span className="relative text-xs font-bold uppercase tracking-widest text-cyan-300">Tax season</span>
+                        <span className="relative mt-1 text-lg font-bold leading-snug text-white">
                           Reserve your spot before the April rush
                         </span>
                         <span className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
@@ -151,7 +151,7 @@ export default function Navbar() {
                   className="flex flex-col gap-2 rounded-2xl bg-ice-50 p-4 ring-1 ring-ice-200"
                 >
                   <s.icon className="h-5 w-5 text-brand-500" />
-                  <span className="text-sm font-semibold leading-tight text-navy-900">{s.title}</span>
+                  <span className="text-sm font-bold leading-tight text-navy-900">{s.title}</span>
                 </Link>
               ))}
             </div>

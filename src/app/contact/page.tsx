@@ -42,8 +42,8 @@ export default function ContactPage() {
                     <c.icon className="h-6 w-6" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-semibold uppercase tracking-widest text-slate-400">{c.label}</span>
-                    <span className="block font-semibold text-navy-900">{c.value}</span>
+                    <span className="block text-xs font-bold uppercase tracking-widest text-slate-400">{c.label}</span>
+                    <span className="block font-bold text-navy-900">{c.value}</span>
                   </span>
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:text-brand-500" />
                 </a>
@@ -52,7 +52,7 @@ export default function ContactPage() {
             <Reveal delay={220} className="rounded-3xl bg-navy-950 p-7 text-white">
               <div className="flex items-center gap-3">
                 <Clock className="h-5 w-5 text-cyan-300" />
-                <span className="font-semibold">Office hours</span>
+                <span className="font-bold">Office hours</span>
               </div>
               <ul className="mt-5 space-y-3 text-sm">
                 {site.hours.map((h) => (
