@@ -82,51 +82,47 @@ export default function Home() {
 
           {/* Hero visual */}
           <Reveal immediate delay={200} className="relative mx-auto w-full max-w-xl lg:mx-0">
-            <div className="absolute -inset-4 rotate-3 rounded-[2.75rem] bg-gradient-to-br from-brand-500 to-cyan-brand opacity-90" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl shadow-navy-900/30 sm:aspect-[5/5.4]">
+            {/* Straight decorative accents (no rotation) */}
+            <div className="absolute -right-5 -top-5 hidden h-36 w-36 rounded-3xl bg-[radial-gradient(#1e5eff_1.5px,transparent_1.5px)] [background-size:14px_14px] opacity-40 sm:block" />
+            <div className="absolute -bottom-5 -left-5 hidden h-2/3 w-2/3 rounded-[2rem] bg-gradient-to-br from-brand-500/15 to-cyan-brand/20 sm:block" />
+
+            <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-2xl shadow-navy-900/20 ring-1 ring-navy-900/5">
               <Image
-                src="/images/hero-meeting.jpg"
-                alt="Primevo advisor celebrating with a client"
+                src="/images/hero-advisor.jpg"
+                alt="Primevo advisor meeting with a client"
                 fill
                 priority
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
+                className="object-cover object-[35%_center]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent" />
             </div>
 
-            {/* Floating card — refund */}
-            <div className="card-glass absolute -left-4 top-10 w-60 animate-float rounded-2xl p-4 sm:-left-12">
+            {/* Card — credential */}
+            <div className="absolute -right-3 top-6 flex items-center gap-2.5 rounded-2xl bg-white py-3 pl-3 pr-4 shadow-xl shadow-navy-900/10 ring-1 ring-slate-200 sm:-right-8">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ice-100 text-brand-500">
+                <ShieldCheck className="h-5 w-5" />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-sm font-bold text-navy-900">IRS Authorized</span>
+                <span className="block text-xs text-slate-500">e-file Provider</span>
+              </span>
+            </div>
+
+            {/* Card — refund */}
+            <div className="absolute -bottom-8 left-4 w-64 rounded-2xl bg-white p-4 shadow-xl shadow-navy-900/10 ring-1 ring-slate-200 sm:-left-8">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                   <TrendingUp className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-medium text-slate-500">Refund approved</p>
-                  <p className="text-xl font-extrabold text-navy-900">+$3,482</p>
+                  <p className="text-xs font-medium text-slate-500">Average refund secured</p>
+                  <p className="text-2xl font-extrabold tracking-tight text-navy-900">$3,482</p>
                 </div>
               </div>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200">
-                <div className="h-full w-[86%] rounded-full bg-gradient-to-r from-emerald-400 to-emerald-500" />
+              <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium text-slate-600">
+                <span className="h-2 w-2 animate-pulse-ring rounded-full bg-emerald-500" />
+                E-filed &amp; accepted by IRS
               </div>
-            </div>
-
-            {/* Floating card — status */}
-            <div className="card-glass absolute -right-3 bottom-24 w-64 animate-float-slow rounded-2xl p-4 [animation-delay:1.2s] sm:-right-10">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Your return</p>
-              <ul className="mt-2.5 space-y-2 text-sm">
-                {["Documents received", "Prepared & reviewed", "E-filed with IRS"].map((t) => (
-                  <li key={t} className="flex items-center gap-2 font-medium text-navy-900">
-                    <CircleCheck className="h-4 w-4 text-brand-500" /> {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Floating chip */}
-            <div className="card-glass absolute -bottom-5 left-8 flex items-center gap-2.5 rounded-full py-2.5 pl-3 pr-5">
-              <span className="h-2.5 w-2.5 animate-pulse-ring rounded-full bg-emerald-500" />
-              <span className="text-sm font-semibold text-navy-900">Accepted by IRS · 2 days</span>
             </div>
           </Reveal>
         </div>
