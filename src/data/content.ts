@@ -3,21 +3,25 @@
 export const testimonials = [
   {
     name: "Ayesha K.",
+    avatar: "/images/avatar-1.jpg",
     role: "Individual tax client",
     text: "They found deductions my old preparer missed and my refund came in under two weeks. Super friendly and patient with all my questions.",
   },
   {
     name: "Marcus T.",
+    avatar: "/images/avatar-2.jpg",
     role: "Owner, MT Construction LLC",
     text: "Primevo set up our payroll and cleaned up a year of messy QuickBooks. Now I get clear reports every month.",
   },
   {
     name: "Rosa M.",
+    avatar: "/images/avatar-3.jpg",
     role: "Business formation client",
     text: "From LLC formation to my EIN and business bank account documents, everything was done in a week.",
   },
   {
     name: "Imran S.",
+    avatar: "/images/avatar-4.jpg",
     role: "Passport & tax client",
     text: "One office for my taxes and my family’s passport applications. Saved me so much time.",
   },
@@ -63,12 +67,14 @@ export type Post = {
   category: string;
   date: string;
   readTime: string;
+  image: string;
   body: { heading?: string; paragraphs: string[] }[];
 };
 
 export const posts: Post[] = [
   {
     slug: "documents-you-need-for-tax-season",
+    image: "/images/tax.jpg",
     title: "The Documents You Need Before Tax Season",
     excerpt: "Gather these forms early and your return will be faster, more accurate and less stressful.",
     category: "Tax Tips",
@@ -83,6 +89,7 @@ export const posts: Post[] = [
   },
   {
     slug: "llc-vs-sole-proprietorship",
+    image: "/images/signing.jpg",
     title: "LLC vs. Sole Proprietorship: Which Is Right for You?",
     excerpt: "A quick comparison of liability, taxes and paperwork for new business owners.",
     category: "Business",
@@ -96,6 +103,7 @@ export const posts: Post[] = [
   },
   {
     slug: "what-to-do-irs-notice",
+    image: "/images/application.jpg",
     title: "Got an IRS Notice? Don’t Panic — Do This",
     excerpt: "Most IRS letters can be resolved quickly if you respond the right way and on time.",
     category: "IRS Help",
@@ -112,3 +120,20 @@ export const posts: Post[] = [
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);
 }
+
+// ⚠️ DUMMY team — replace with real names, roles and photos.
+export const team = [
+  { name: "Sarah Ahmed", role: "Founder & Lead Tax Preparer", photo: "/images/team-1.jpg" },
+  { name: "Daniel Brooks", role: "Bookkeeping & Payroll Specialist", photo: "/images/team-2.jpg" },
+  { name: "Maria Lopez", role: "Business & Immigration Services", photo: "/images/team-3.jpg" },
+];
+
+export const trustItems = [
+  "IRS Authorized e-file Provider",
+  "PTIN Registered Preparers",
+  "QuickBooks ProAdvisor",
+  "Secure Document Handling",
+  "Multilingual Team",
+  "Serving Clients Nationwide",
+  "Year-Round Support",
+];

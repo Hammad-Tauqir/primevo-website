@@ -6,6 +6,8 @@ export type Service = {
   short: string;
   description: string;
   icon: LucideIcon;
+  image: string;
+  tagline: string;
   startingPrice: string; // ⚠️ dummy pricing
   audience: string[];
   features: { title: string; desc: string }[];
@@ -17,6 +19,8 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "tax",
+    image: "/images/tax.jpg",
+    tagline: "Maximum refund. Zero stress.",
     title: "Tax Services",
     short: "Accurate individual and business tax returns, filed on time, with maximum eligible refunds.",
     description:
@@ -47,6 +51,8 @@ export const services: Service[] = [
   },
   {
     slug: "bookkeeping",
+    image: "/images/bookkeeping.jpg",
+    tagline: "Clean books, clear decisions.",
     title: "Bookkeeping",
     short: "Clean, up-to-date books so you always know where your business stands.",
     description:
@@ -74,6 +80,8 @@ export const services: Service[] = [
   },
   {
     slug: "payroll",
+    image: "/images/payroll.jpg",
+    tagline: "Pay your team right, every time.",
     title: "Payroll Services",
     short: "Pay your team on time and stay compliant with every payroll tax filing.",
     description:
@@ -102,6 +110,8 @@ export const services: Service[] = [
   },
   {
     slug: "business",
+    image: "/images/business.jpg",
+    tagline: "Start, run and grow — the right way.",
     title: "Business Services",
     short: "Start, run and grow your business with the right filings and setup.",
     description:
@@ -132,6 +142,8 @@ export const services: Service[] = [
   },
   {
     slug: "immigration",
+    image: "/images/immigration.jpg",
+    tagline: "Your application, prepared with care.",
     title: "Immigration Application Assistance",
     short: "Document preparation and filing support for common immigration applications.",
     description:

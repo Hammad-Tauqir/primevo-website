@@ -18,7 +18,8 @@ npm run build    # production build
 | Services (features, prices, documents, FAQs) | `src/data/services.ts` |
 | Testimonials, tax packages, general FAQs, blog posts | `src/data/content.ts` |
 | Team members | `src/app/about/page.tsx` |
-| Logo | `src/components/Logo.tsx` |
+| Logo files (extracted from flyer) | `public/brand/` |
+| Photos (Unsplash, free license) | `public/images/` |
 
 ## TODO before launch
 

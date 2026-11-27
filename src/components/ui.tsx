@@ -1,115 +1,278 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Phone, Quote, Star } from "lucide-react";
+import { ArrowRight, ChevronRight, Phone, Plus, ShieldCheck, Star } from "lucide-react";
+import Reveal from "./Reveal";
 import { site } from "@/data/site";
-import { testimonials } from "@/data/content";
+import { testimonials, trustItems } from "@/data/content";
+
+/* ---------------------------------------------------------------- */
+/* Typography helpers                                                */
+/* ---------------------------------------------------------------- */
+
+export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${
+        dark ? "bg-white/10 text-cyan-300 ring-1 ring-white/15" : "bg-ice-100 text-brand-500 ring-1 ring-brand-500/15"
+      }`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${dark ? "bg-cyan-300" : "bg-brand-500"}`} />
+      {children}
+    </span>
+  );
+}
+
+/** Title where `accent` is rendered in an italic serif gradient. */
+export function Accent({ children }: { children: React.ReactNode }) {
+  return <span className="font-serif font-normal italic tracking-normal text-gradient">{children}</span>;
+}
 
 export function SectionHeading({
   eyebrow,
   title,
+  accent,
   subtitle,
   center = true,
+  dark = false,
 }: {
   eyebrow?: string;
   title: string;
+  accent?: string;
   subtitle?: string;
   center?: boolean;
+  dark?: boolean;
 }) {
   return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow && (
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">{eyebrow}</p>
-      )}
-      <h2 className="mt-2 font-display text-3xl font-bold text-navy-900 sm:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-4 text-lg text-slate-600">{subtitle}</p>}
+    <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
+      <h2
+        className={`mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl ${
+          dark ? "text-white" : "text-navy-900"
+        }`}
+      >
+        {title} {accent && <Accent>{accent}</Accent>}
+      </h2>
+      {subtitle && <p className={`mt-5 text-lg leading-relaxed ${dark ? "text-slate-300" : "text-slate-600"}`}>{subtitle}</p>}
+    </Reveal>
+  );
+}
+
+export function Stars({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <span className="flex gap-0.5 text-amber-400">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className={`${className} fill-current`} />
+      ))}
+    </span>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/* Page hero for inner pages                                          */
+/* ---------------------------------------------------------------- */
+
+export function PageHero({
+  eyebrow,
+  title,
+  accent,
+  subtitle,
+  crumbs = [],
+  image,
+}: {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  subtitle?: string;
+  crumbs?: { href?: string; label: string }[];
+  image?: string;
+}) {
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-ice-50 via-white to-white">
+      <div className="bg-grid mask-radial absolute inset-0" />
+      <div className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-cyan-200/40 blur-3xl" />
+      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-brand-400/15 blur-3xl" />
+      <div
+        className={`relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-32 sm:px-6 sm:pb-20 sm:pt-36 ${
+          image ? "lg:grid-cols-[1.1fr_1fr] lg:items-center" : ""
+        }`}
+      >
+        <Reveal immediate>
+          <nav className="flex flex-wrap items-center gap-1 text-sm text-slate-500" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-brand-500">
+              Home
+            </Link>
+            {crumbs.map((c) => (
+              <span key={c.label} className="flex items-center gap-1">
+                <ChevronRight className="h-3.5 w-3.5" />
+                {c.href ? (
+                  <Link href={c.href} className="hover:text-brand-500">
+                    {c.label}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-navy-900">{c.label}</span>
+                )}
+              </span>
+            ))}
+          </nav>
+          {eyebrow && (
+            <div className="mt-6">
+              <Eyebrow>{eyebrow}</Eyebrow>
+            </div>
+          )}
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-navy-900 sm:text-6xl">
+            {title} {accent && <Accent>{accent}</Accent>}
+          </h1>
+          {subtitle && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">{subtitle}</p>}
+        </Reveal>
+        {image && (
+          <Reveal immediate delay={150} className="relative hidden lg:block">
+            <div className="absolute -inset-3 rotate-2 rounded-[2.25rem] bg-gradient-to-br from-brand-500/30 to-cyan-brand/30" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-2xl shadow-navy-900/20">
+              <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+/* Trust marquee                                                     */
+/* ---------------------------------------------------------------- */
+
+export function TrustMarquee() {
+  const items = [...trustItems, ...trustItems];
+  return (
+    <div className="border-y border-slate-200/80 bg-white py-5">
+      <div className="mask-fade-x overflow-hidden">
+        <div className="flex w-max animate-marquee gap-12 hover:[animation-play-state:paused]">
+          {items.map((t, i) => (
+            <span key={i} className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold text-slate-500">
+              <ShieldCheck className="h-5 w-5 text-brand-500" /> {t}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
 
-export function PageHero({ eyebrow, title, subtitle }: { eyebrow?: string; title: string; subtitle?: string }) {
-  return (
-    <section className="relative overflow-hidden bg-navy-900">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.25),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(29,78,216,0.45),transparent_50%)]" />
-      <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-20">
-        {eyebrow && <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">{eyebrow}</p>}
-        <h1 className="mt-2 max-w-3xl font-display text-4xl font-bold text-white sm:text-5xl">{title}</h1>
-        {subtitle && <p className="mt-4 max-w-2xl text-lg text-slate-300">{subtitle}</p>}
-      </div>
-    </section>
-  );
-}
+/* ---------------------------------------------------------------- */
+/* CTA                                                               */
+/* ---------------------------------------------------------------- */
 
 export function CTASection({
-  title = "Ready to get started?",
+  title = "Let’s make this year",
+  accent = "your easiest yet.",
   subtitle = "Book a free 15-minute consultation and let our team take the stress out of taxes, books and paperwork.",
 }: {
   title?: string;
+  accent?: string;
   subtitle?: string;
 }) {
   return (
-    <section className="px-4 py-16 sm:px-6">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-700 to-blue-600 px-6 py-14 text-center sm:px-12">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sky-400/20 blur-3xl" />
-        <h2 className="relative font-display text-3xl font-bold text-white sm:text-4xl">{title}</h2>
-        <p className="relative mx-auto mt-4 max-w-2xl text-lg text-blue-100">{subtitle}</p>
-        <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            href="/book"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-navy-900 transition hover:bg-ice-100"
-          >
-            Book Appointment <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a
-            href={`tel:${site.phoneHref}`}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10"
-          >
-            <Phone className="h-4 w-4" /> {site.phone}
-          </a>
+    <section className="px-4 py-20 sm:px-6">
+      <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-navy-950">
+        <Image src="/images/consultation.jpg" alt="" fill sizes="100vw" className="object-cover opacity-25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-brand-600/60" />
+        <div className="bg-grid-dark absolute inset-0 opacity-60" />
+        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-cyan-400/25 blur-3xl" />
+        <div className="relative grid gap-10 px-6 py-16 sm:px-14 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+              {title} <Accent>{accent}</Accent>
+            </h2>
+            <p className="mt-5 max-w-xl text-lg text-slate-300">{subtitle}</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+            <Link href="/book" className="btn-primary">
+              Book a free consultation <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={`tel:${site.phoneHref}`}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-7 py-3.5 font-semibold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20"
+            >
+              <Phone className="h-4 w-4" /> Call {site.phone}
+            </a>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
 
+/* ---------------------------------------------------------------- */
+/* FAQ accordion                                                     */
+/* ---------------------------------------------------------------- */
+
 export function FAQList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+    <div className="space-y-3">
       {items.map((item) => (
-        <details key={item.q} className="group p-5 sm:p-6">
-          <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold text-navy-900">
+        <details
+          key={item.q}
+          className="group rounded-2xl bg-white p-5 ring-1 ring-slate-200 transition open:shadow-lg open:shadow-navy-900/5 open:ring-brand-500/30 sm:p-6"
+        >
+          <summary className="flex cursor-pointer items-center justify-between gap-4 text-[1.05rem] font-bold text-navy-900">
             {item.q}
-            <ChevronDown className="h-5 w-5 shrink-0 text-blue-600 transition-transform group-open:rotate-180" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ice-100 text-brand-500 transition group-open:rotate-45 group-open:bg-brand-500 group-open:text-white">
+              <Plus className="h-4 w-4" />
+            </span>
           </summary>
-          <p className="mt-3 leading-relaxed text-slate-600">{item.a}</p>
+          <p className="mt-3 pr-10 leading-relaxed text-slate-600">{item.a}</p>
         </details>
       ))}
     </div>
   );
 }
 
+/* ---------------------------------------------------------------- */
+/* Testimonials                                                      */
+/* ---------------------------------------------------------------- */
+
 export function Testimonials() {
   return (
-    <section className="bg-ice-50 py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading
-          eyebrow="Testimonials"
-          title="What our clients say"
-          subtitle="Individuals and business owners trust Primevo with their most important paperwork."
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {testimonials.map((t) => (
-            <figure key={t.name} className="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-              <Quote className="h-7 w-7 text-sky-400" />
-              <div className="mt-3 flex gap-0.5 text-amber-400">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <blockquote className="mt-3 flex-1 text-slate-700">“{t.text}”</blockquote>
-              <figcaption className="mt-5 border-t border-slate-100 pt-4">
-                <p className="font-semibold text-navy-900">{t.name}</p>
-                <p className="text-sm text-slate-500">{t.role}</p>
+    <section className="relative overflow-hidden bg-ice-50 py-24">
+      <div className="bg-grid mask-radial absolute inset-0 opacity-70" />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            center={false}
+            eyebrow="Client love"
+            title="Real people."
+            accent="Real results."
+            subtitle="Individuals, families and business owners trust Primevo with the paperwork that matters most."
+          />
+          <Reveal delay={100} className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+            <p className="text-5xl font-extrabold text-navy-900">4.9</p>
+            <div>
+              <Stars />
+              <p className="mt-1 text-sm text-slate-500">Based on 200+ Google reviews</p>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {testimonials.map((t, i) => (
+            <Reveal
+              key={t.name}
+              delay={i * 90}
+              as="figure"
+              className={`flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5 ${
+                i % 2 === 1 ? "lg:translate-y-8" : ""
+              }`}
+            >
+              <Stars />
+              <blockquote className="mt-4 flex-1 text-[0.97rem] leading-relaxed text-slate-700">“{t.text}”</blockquote>
+              <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
+                <Image src={t.avatar} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+                <span>
+                  <span className="block font-bold text-navy-900">{t.name}</span>
+                  <span className="block text-sm text-slate-500">{t.role}</span>
+                </span>
               </figcaption>
-            </figure>
+            </Reveal>
           ))}
         </div>
       </div>

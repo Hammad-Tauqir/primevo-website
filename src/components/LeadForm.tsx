@@ -7,8 +7,8 @@ import { services } from "@/data/services";
 type Variant = "contact" | "booking";
 
 const inputCls =
-  "w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
-const labelCls = "mb-1.5 block text-sm font-medium text-slate-700";
+  "w-full rounded-xl border border-slate-200 bg-ice-50/60 px-4 py-3 text-navy-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15";
+const labelCls = "mb-2 block text-sm font-semibold text-navy-900";
 
 export default function LeadForm({ variant, defaultService = "" }: { variant: Variant; defaultService?: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -39,9 +39,11 @@ export default function LeadForm({ variant, defaultService = "" }: { variant: Va
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-        <CircleCheck className="mx-auto h-12 w-12 text-emerald-600" />
-        <h3 className="mt-4 text-xl font-semibold text-navy-900">
+      <div className="rounded-3xl bg-gradient-to-b from-emerald-50 to-white p-10 text-center ring-1 ring-emerald-200">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
+          <CircleCheck className="h-8 w-8" />
+        </span>
+        <h3 className="mt-5 text-2xl font-extrabold text-navy-900">
           {variant === "booking" ? "Appointment request received!" : "Message sent!"}
         </h3>
         <p className="mt-2 text-slate-600">
@@ -51,7 +53,7 @@ export default function LeadForm({ variant, defaultService = "" }: { variant: Va
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-semibold text-blue-600 hover:underline"
+          className="mt-6 text-sm font-semibold text-brand-500 hover:underline"
         >
           Send another request
         </button>
@@ -179,7 +181,7 @@ export default function LeadForm({ variant, defaultService = "" }: { variant: Va
       <button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
+        className="btn-primary disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
       >
         {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         {variant === "booking" ? "Request Appointment" : "Send Message"}

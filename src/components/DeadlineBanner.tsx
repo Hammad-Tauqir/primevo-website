@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CalendarClock } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 function nextTaxDeadline(now: Date) {
   // US individual filing deadline: April 15 (not adjusted for weekends/holidays).
@@ -11,6 +11,7 @@ function nextTaxDeadline(now: Date) {
   return d;
 }
 
+/** Slim announcement bar shown above the navbar on every page. */
 export default function DeadlineBanner() {
   const [info, setInfo] = useState<{ days: number; year: number } | null>(null);
 
@@ -21,22 +22,27 @@ export default function DeadlineBanner() {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-blue-700 to-sky-500 text-white">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 px-6 py-3 text-center text-sm sm:flex-row sm:gap-4">
-        <span className="flex items-center gap-2 font-medium">
-          <CalendarClock className="h-4 w-4" />
+    <div className="relative overflow-hidden bg-navy-950 text-white">
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-600/40 via-transparent to-cyan-500/30" />
+      <Link
+        href="/book?service=tax"
+        className="group relative mx-auto flex max-w-7xl items-center justify-center gap-2 px-5 py-2.5 text-center text-[0.82rem] sm:text-sm"
+      >
+        <Sparkles className="hidden h-4 w-4 text-cyan-300 sm:block" />
+        <span className="text-slate-300">
           {info ? (
             <>
-              Tax deadline: April 15, {info.year} — <strong>{info.days} days left</strong>
+              Tax deadline April 15, {info.year} —{" "}
+              <span className="font-bold text-white">{info.days} days left.</span>
             </>
           ) : (
-            <>Tax season is coming — get ahead of the deadline</>
+            <>Tax season is coming — get ahead of the deadline.</>
           )}
         </span>
-        <Link href="/book?service=tax" className="rounded-full bg-white/20 px-4 py-1 font-semibold hover:bg-white/30">
-          Reserve your spot →
-        </Link>
-      </div>
+        <span className="inline-flex items-center gap-1 font-semibold text-cyan-300">
+          Reserve your spot <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+        </span>
+      </Link>
     </div>
   );
 }

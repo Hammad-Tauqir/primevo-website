@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CircleCheck } from "lucide-react";
-import { CTASection, PageHero } from "@/components/ui";
+import Reveal from "@/components/Reveal";
+import { CTASection, PageHero, TrustMarquee } from "@/components/ui";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
@@ -13,43 +15,59 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
-        title="Personal & business solutions"
-        subtitle="One trusted team for your taxes, books, payroll, business filings and immigration paperwork."
+        crumbs={[{ label: "Services" }]}
+        eyebrow="Our services"
+        title="One team for all your"
+        accent="paperwork."
+        subtitle="Taxes, books, payroll, business filings and immigration applications — handled accurately, affordably and personally."
       />
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl space-y-8 px-6">
+      <TrustMarquee />
+
+      <section className="py-24">
+        <div className="mx-auto max-w-7xl space-y-24 px-5 sm:px-6">
           {services.map((s, i) => (
-            <div
-              key={s.slug}
-              className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:p-10"
-            >
-              <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-ice-100 text-blue-700">
-                <s.icon className="h-10 w-10" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-blue-600">0{i + 1}</p>
-                <h2 className="mt-1 font-display text-2xl font-bold text-navy-900 sm:text-3xl">{s.title}</h2>
-                <p className="mt-2 max-w-2xl text-slate-600">{s.short}</p>
-                <ul className="mt-5 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+            <div key={s.slug} className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+              <Reveal className={`relative ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                <div
+                  className={`absolute -inset-3 rounded-[2.5rem] bg-gradient-to-br from-brand-500/25 to-cyan-brand/25 ${
+                    i % 2 === 1 ? "-rotate-2" : "rotate-2"
+                  }`}
+                />
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[2.25rem] shadow-2xl shadow-navy-900/15">
+                  <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                </div>
+                <div className="card-glass absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl px-5 py-3.5">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-white">
+                    <s.icon className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block text-xs text-slate-500">Starting at</span>
+                    <span className="block text-xl font-extrabold text-navy-900">{s.startingPrice}</span>
+                  </span>
+                </div>
+              </Reveal>
+
+              <Reveal delay={120}>
+                <p className="text-sm font-extrabold tracking-widest text-brand-500">0{i + 1} — SERVICE</p>
+                <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-navy-900">{s.title}</h2>
+                <p className="mt-2 font-serif text-2xl italic text-slate-500">{s.tagline}</p>
+                <p className="mt-5 leading-relaxed text-slate-600">{s.description}</p>
+                <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                   {s.features.map((f) => (
-                    <li key={f.title} className="flex gap-2">
-                      <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" /> {f.title}
+                    <li key={f.title} className="flex items-start gap-2.5 text-[0.95rem] font-medium text-navy-900">
+                      <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" /> {f.title}
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div className="flex flex-col gap-3 md:items-end">
-                <p className="text-sm text-slate-500">
-                  Starting at <span className="text-2xl font-bold text-navy-900">{s.startingPrice}</span>
-                </p>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700"
-                >
-                  View details <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link href={`/services/${s.slug}`} className="btn-primary">
+                    View details <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link href={`/book?service=${s.slug}`} className="btn-secondary">
+                    Book this service
+                  </Link>
+                </div>
+              </Reveal>
             </div>
           ))}
         </div>
