@@ -259,9 +259,7 @@ export function Testimonials() {
               key={t.name}
               delay={i * 90}
               as="figure"
-              className={`flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5 ${
-                i % 2 === 1 ? "lg:translate-y-8" : ""
-              }`}
+              className="flex h-full flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5"
             >
               <Stars />
               <blockquote className="mt-4 flex-1 text-[0.97rem] leading-relaxed text-slate-700">“{t.text}”</blockquote>
