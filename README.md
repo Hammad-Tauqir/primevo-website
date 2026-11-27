@@ -17,14 +17,14 @@ npm run build    # production build
 | Phone, email, address, hours, social links, domain, stats | `src/data/site.ts` |
 | Services (features, prices, documents, FAQs) | `src/data/services.ts` |
 | Testimonials, tax packages, general FAQs, blog posts | `src/data/content.ts` |
-| Team members | `src/app/about/page.tsx` |
+| Team members, trust badges | `src/data/content.ts` |
 | Logo files (extracted from flyer) | `public/brand/` |
 | Photos (Unsplash, free license) | `public/images/` |
 
 ## TODO before launch
 
 - [ ] Replace all dummy data with real client info
-- [ ] Real logo + favicon (`src/app/favicon.ico`)
+- [ ] Get high-res logo files from client (current ones are cut from the flyer) + favicon (`src/app/icon.png`)
 - [ ] Connect form emails in `src/app/api/contact/route.ts` (e.g. Resend)
 - [ ] Optional: Cal.com / Calendly embed on `/book`
 - [ ] Legal pages reviewed by owner/attorney
