@@ -35,10 +35,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-5">
       <nav
-        className={`mx-auto max-w-7xl rounded-2xl transition-all duration-300 ${
-          scrolled || open
-            ? "bg-white/90 shadow-lg shadow-navy-900/[0.06] ring-1 ring-slate-200/80 backdrop-blur-xl"
-            : "bg-white/60 ring-1 ring-white/60 backdrop-blur-md"
+        className={`mx-auto max-w-7xl rounded-2xl bg-white ring-1 ring-slate-200/80 transition-shadow duration-300 ${
+          scrolled || open ? "shadow-lg shadow-navy-900/10" : "shadow-sm shadow-navy-900/5"
         }`}
       >
         <div className="flex items-center justify-between px-4 py-2.5 sm:px-5">
@@ -88,7 +86,7 @@ export default function Navbar() {
                         href="/book?service=tax"
                         className="relative flex min-h-64 flex-col justify-end overflow-hidden rounded-2xl p-5"
                       >
-                        <Image src="/images/tax.jpg" alt="" fill sizes="320px" className="object-cover" />
+                        <Image src="/images/tax-forms.jpg" alt="" fill sizes="320px" className="object-cover" />
                         <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent" />
                         <span className="relative text-xs font-bold uppercase tracking-widest text-cyan-300">Tax season</span>
                         <span className="relative mt-1 text-lg font-bold leading-snug text-white">

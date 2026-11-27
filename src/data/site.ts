@@ -27,7 +27,7 @@ export const site = {
     linkedin: "#",
   },
   credentials: ["IRS Authorized e-file Provider", "PTIN Registered Preparers", "QuickBooks ProAdvisor"], // TODO: confirm
-  languages: ["English", "Urdu", "Hindi", "Spanish"], // TODO: confirm
+  languages: ["English", "Spanish"], // TODO: confirm
 };
 
 export const stats = [

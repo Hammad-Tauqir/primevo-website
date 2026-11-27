@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import DeadlineBanner from "@/components/DeadlineBanner";
+import MobileBar from "@/components/MobileBar";
 import { site } from "@/data/site";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
@@ -62,7 +63,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <main className="-mt-[4.6rem]">{children}</main>
         <Footer />
+        {/* Spacer so the sticky mobile bar never covers the end of the footer */}
+        <div className="h-[4.5rem] bg-navy-950 lg:hidden" />
         <WhatsAppButton />
+        <MobileBar />
       </body>
     </html>
   );

@@ -2,25 +2,25 @@
 
 export const testimonials = [
   {
-    name: "Ayesha K.",
+    name: "Emily R.",
     avatar: "/images/avatar-1.jpg",
     role: "Individual tax client",
     text: "They found deductions my old preparer missed and my refund came in under two weeks. Super friendly and patient with all my questions.",
   },
   {
-    name: "Marcus T.",
+    name: "Mark T.",
     avatar: "/images/avatar-2.jpg",
     role: "Owner, MT Construction LLC",
     text: "Primevo set up our payroll and cleaned up a year of messy QuickBooks. Now I get clear reports every month.",
   },
   {
-    name: "Rosa M.",
+    name: "Angela W.",
     avatar: "/images/avatar-3.jpg",
     role: "Business formation client",
     text: "From LLC formation to my EIN and business bank account documents, everything was done in a week.",
   },
   {
-    name: "Imran S.",
+    name: "Ryan S.",
     avatar: "/images/avatar-4.jpg",
     role: "Passport & tax client",
     text: "One office for my taxes and my family’s passport applications. Saved me so much time.",
@@ -56,7 +56,7 @@ export const generalFaqs = [
   { q: "Do I need an appointment?", a: "Appointments are recommended so we can give you our full attention, but walk-ins are welcome when available." },
   { q: "How do I send my documents?", a: "You can bring them to our office, email them, or upload them securely after booking an appointment." },
   { q: "What payment methods do you accept?", a: "We accept cash, credit/debit cards, Zelle and, for tax returns, payment from your refund." },
-  { q: "Do you offer services in other languages?", a: "Yes. Our team speaks English, Urdu, Hindi and Spanish." },
+  { q: "Do you offer services in other languages?", a: "Yes. Our team speaks English and Spanish." },
   { q: "Is my information secure?", a: "Yes. We follow IRS data-security guidelines and keep your documents confidential and protected." },
 ];
 
@@ -74,7 +74,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "documents-you-need-for-tax-season",
-    image: "/images/tax.jpg",
+    image: "/images/tax-forms.jpg",
     title: "The Documents You Need Before Tax Season",
     excerpt: "Gather these forms early and your return will be faster, more accurate and less stressful.",
     category: "Tax Tips",
@@ -123,9 +123,9 @@ export function getPost(slug: string) {
 
 // ⚠️ DUMMY team — replace with real names, roles and photos.
 export const team = [
-  { name: "Sarah Ahmed", role: "Founder & Lead Tax Preparer", photo: "/images/team-1.jpg" },
+  { name: "Sarah Mitchell", role: "Founder & Lead Tax Preparer", photo: "/images/team-1.jpg" },
   { name: "Daniel Brooks", role: "Bookkeeping & Payroll Specialist", photo: "/images/team-2.jpg" },
-  { name: "Maria Lopez", role: "Business & Immigration Services", photo: "/images/team-3.jpg" },
+  { name: "Megan Carter", role: "Business & Immigration Services", photo: "/images/team-3.jpg" },
 ];
 
 export const trustItems = [
@@ -133,7 +133,7 @@ export const trustItems = [
   "PTIN Registered Preparers",
   "QuickBooks ProAdvisor",
   "Secure Document Handling",
-  "Multilingual Team",
+  "English & Spanish Speaking",
   "Serving Clients Nationwide",
   "Year-Round Support",
 ];

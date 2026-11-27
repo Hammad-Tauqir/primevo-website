@@ -10,6 +10,26 @@ import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/**
+ * Column spans so feature cards always fill complete rows (no lonely card on the last row).
+ * e.g. 4 cards → 2 + 2, 5 → 3 + 2, 7 → 3 + 2 + 2.
+ */
+function featureSpan(count: number, index: number) {
+  const rows = Math.ceil(count / 3);
+  const base = Math.floor(count / rows);
+  const extra = count % rows;
+  let start = 0;
+  let size = base;
+  for (let r = 0; r < rows; r++) {
+    size = base + (r < extra ? 1 : 0);
+    if (index < start + size) break;
+    start += size;
+  }
+  const lg = size === 1 ? "lg:col-span-12" : size === 2 ? "lg:col-span-6" : "lg:col-span-4";
+  const md = count % 2 === 1 && index === count - 1 ? "md:col-span-2" : "";
+  return `${md} ${lg}`;
+}
+
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -102,12 +122,15 @@ export default async function ServiceDetailPage({ params }: Props) {
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <SectionHeading eyebrow="What’s included" title="Everything covered," accent="start to finish." />
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
             {service.features.map((f, i) => (
               <Reveal
                 key={f.title}
                 delay={i * 70}
-                className="group relative overflow-hidden rounded-3xl bg-white p-7 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy-900/10 hover:ring-brand-500/30"
+                className={`group relative overflow-hidden rounded-3xl bg-white p-7 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy-900/10 hover:ring-brand-500/30 ${featureSpan(
+                  service.features.length,
+                  i,
+                )}`}
               >
                 <span className="absolute right-6 top-5 text-5xl font-extrabold text-ice-100 transition group-hover:text-ice-200">
                   0{i + 1}

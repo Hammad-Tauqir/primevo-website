@@ -19,7 +19,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "tax",
-    image: "/images/tax.jpg",
+    image: "/images/tax-forms.jpg",
     tagline: "Maximum refund. Zero stress.",
     title: "Tax Services",
     short: "Accurate individual and business tax returns, filed on time, with maximum eligible refunds.",
@@ -166,7 +166,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Do you provide legal advice?", a: "No. We provide document preparation and filing support only. For legal advice, please consult a licensed immigration attorney or DOJ-accredited representative." },
-      { q: "Can you help in my language?", a: "Yes, our team can assist in several languages. Contact us to confirm availability." },
+      { q: "Can you help in my language?", a: "Yes, we assist clients in English and Spanish." },
     ],
     disclaimer:
       "Primevo Solutions is not a law firm and does not provide legal advice. We are not attorneys or DOJ-accredited representatives. Our services are limited to document preparation and filing support at your direction.",

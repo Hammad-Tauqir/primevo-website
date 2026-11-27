@@ -7,8 +7,10 @@ import {
   CalendarCheck,
   CircleCheck,
   FileCheck,
+  Globe,
   HeartHandshake,
   Languages,
+  MapPin,
   Phone,
   ShieldCheck,
   TrendingUp,
@@ -18,6 +20,7 @@ import {
 } from "lucide-react";
 import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
+import { SocialIcon } from "@/components/SocialIcons";
 import { Accent, CTASection, Eyebrow, FAQList, SectionHeading, Stars, Testimonials, TrustMarquee } from "@/components/ui";
 import { services } from "@/data/services";
 import { generalFaqs, taxPackages } from "@/data/content";
@@ -47,7 +50,6 @@ export default function Home() {
             <Reveal immediate delay={80}>
               <h1 className="mt-7 text-5xl font-extrabold leading-[1.02] tracking-tight text-navy-900 sm:text-6xl lg:text-7xl">
                 Personal &amp; Business <Accent>Solutions</Accent>
-                <span className="block text-slate-400">that grow with you.</span>
               </h1>
             </Reveal>
             <Reveal immediate delay={160}>
@@ -55,16 +57,35 @@ export default function Home() {
                 Taxes, bookkeeping, payroll, business filings and immigration paperwork — handled by one trusted team, so
                 you can focus on what matters most.
               </p>
+              <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-navy-900">
+                <span className="flex items-center gap-1.5">
+                  <MapPin className="h-4 w-4 text-brand-500" /> {site.address.city}, {site.address.state}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Globe className="h-4 w-4 text-brand-500" /> Serving clients nationwide
+                </span>
+              </p>
             </Reveal>
-            <Reveal immediate delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/book?service=tax" className="btn-primary text-base">
-                File my taxes <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/book" className="btn-secondary text-base">
-                <CalendarCheck className="h-4 w-4 text-brand-500" /> Free consultation
-              </Link>
+            <Reveal immediate delay={240} className="mt-8">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link href="/book?service=tax" className="btn-primary text-base">
+                  File my taxes <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/book" className="btn-secondary text-base">
+                  <CalendarCheck className="h-4 w-4 text-brand-500" /> Free consultation
+                </Link>
+              </div>
+              <a
+                href={`https://wa.me/${site.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#128C7E]"
+              >
+                <SocialIcon name="whatsapp" className="h-4 w-4 text-[#25D366]" /> Or message us on WhatsApp
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
             </Reveal>
-            <Reveal immediate delay={320} className="mt-10 flex items-center gap-4">
+            <Reveal immediate delay={320} className="mt-9 flex items-center gap-4">
               <div className="flex -space-x-3">
                 {avatars.map((a) => (
                   <Image key={a} src={a} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-[3px] ring-white" />
@@ -88,12 +109,12 @@ export default function Home() {
 
             <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-2xl shadow-navy-900/20 ring-1 ring-navy-900/5">
               <Image
-                src="/images/hero-advisor.jpg"
+                src="/images/consultation.jpg"
                 alt="Primevo advisor meeting with a client"
                 fill
                 priority
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover object-[35%_center]"
+                className="object-cover object-[30%_center]"
               />
             </div>
 
@@ -156,7 +177,7 @@ export default function Home() {
                 className="group relative flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-[2rem] p-8 sm:p-10"
               >
                 <Image src={tax.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/80 to-navy-950/10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 from-35% via-navy-950/70 via-60% to-transparent" />
                 <div className="relative">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-cyan-300 ring-1 ring-white/20 backdrop-blur">
                     <tax.icon className="h-3.5 w-3.5" /> Most popular
@@ -297,7 +318,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-6 lg:grid-cols-2">
           <Reveal className="relative">
             <div className="relative aspect-[5/6] overflow-hidden rounded-[2.5rem] shadow-2xl shadow-navy-900/15">
-              <Image src="/images/consultation.jpg" alt="Primevo advisor meeting with a client" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src="/images/hero-advisor.jpg" alt="Primevo advisor talking with a client" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[32%_center]" />
             </div>
             <div className="absolute -bottom-8 -right-4 w-56 overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl sm:-right-8 sm:w-64">
               <div className="relative aspect-[4/3]">
@@ -322,7 +343,7 @@ export default function Home() {
               {[
                 { icon: ShieldCheck, title: "Secure & confidential", desc: "Your data is protected following IRS security guidelines." },
                 { icon: Zap, title: "Fast turnaround", desc: "Most individual returns done in 2–3 business days." },
-                { icon: Languages, title: "Multilingual team", desc: `${site.languages.join(", ")}.` },
+                { icon: Languages, title: "Bilingual team", desc: `We serve clients in ${site.languages.join(" and ")}.` },
                 { icon: HeartHandshake, title: "Year-round support", desc: "Notices, planning and questions — any time of year." },
               ].map((f, i) => (
                 <Reveal
