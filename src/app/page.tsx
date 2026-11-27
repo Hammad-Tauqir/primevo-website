@@ -453,30 +453,43 @@ export default function Home() {
       <Testimonials />
 
       {/* ============================== FAQ ============================== */}
-      <section className="py-24 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <SectionHeading center={false} eyebrow="FAQ" title="Questions?" accent="We’ve got answers." />
-            <Reveal delay={100} className="mt-8 overflow-hidden rounded-3xl bg-ice-50 p-7 ring-1 ring-ice-200">
-              <div className="flex -space-x-2">
+      <section className="scroll-mt-24 py-24 sm:py-28" id="faq">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Questions?"
+            accent="We’ve got answers."
+            subtitle="Quick answers to what clients ask us most before their first appointment."
+          />
+
+          <Reveal delay={100} className="mt-12">
+            <FAQList items={generalFaqs} columns={2} openFirst />
+          </Reveal>
+
+          {/* Still have a question? */}
+          <Reveal
+            delay={150}
+            className="mt-6 flex flex-col items-start gap-5 rounded-3xl bg-ice-50 p-6 ring-1 ring-ice-200 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+          >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="flex shrink-0 -space-x-3">
                 {["/images/team-1.jpg", "/images/team-2.jpg", "/images/team-3.jpg"].map((a) => (
-                  <Image key={a} src={a} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover ring-[3px] ring-ice-50" />
+                  <Image key={a} src={a} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover object-top ring-[3px] ring-ice-50" />
                 ))}
               </div>
-              <h3 className="mt-5 text-xl font-bold text-navy-900">Still have a question?</h3>
-              <p className="mt-1.5 text-slate-600">Our team is happy to help — call, message or WhatsApp us.</p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a href={`tel:${site.phoneHref}`} className="btn-primary !px-5 !py-2.5 text-sm">
-                  <Phone className="h-4 w-4" /> Call us
-                </a>
-                <Link href="/contact" className="btn-secondary !px-5 !py-2.5 text-sm">
-                  <Users className="h-4 w-4" /> Contact page
-                </Link>
+              <div>
+                <h3 className="text-lg font-bold text-navy-900">Still have a question?</h3>
+                <p className="text-sm text-slate-600">Our team is happy to help — call or message us any time.</p>
               </div>
-            </Reveal>
-          </div>
-          <Reveal delay={100}>
-            <FAQList items={generalFaqs} />
+            </div>
+            <div className="flex w-full flex-wrap gap-3 sm:w-auto sm:flex-nowrap">
+              <a href={`tel:${site.phoneHref}`} className="btn-primary flex-1 whitespace-nowrap !px-5 !py-2.5 text-sm sm:flex-none">
+                <Phone className="h-4 w-4" /> Call us
+              </a>
+              <Link href="/contact" className="btn-secondary flex-1 whitespace-nowrap !px-5 !py-2.5 text-sm sm:flex-none">
+                <Users className="h-4 w-4" /> Contact us
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -206,22 +206,48 @@ export function CTASection({
 /* FAQ accordion                                                     */
 /* ---------------------------------------------------------------- */
 
-export function FAQList({ items }: { items: { q: string; a: string }[] }) {
+type FAQ = { q: string; a: string };
+
+function FAQItem({ item, open = false }: { item: FAQ; open?: boolean }) {
+  return (
+    <details
+      open={open}
+      className="group rounded-2xl bg-white ring-1 ring-slate-200 transition hover:ring-brand-500/40 open:shadow-xl open:shadow-navy-900/[0.06] open:ring-brand-500/40"
+    >
+      <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-[1.02rem] font-bold text-navy-900 sm:px-6">
+        {item.q}
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ice-100 text-brand-500 transition duration-300 group-open:rotate-45 group-open:bg-brand-500 group-open:text-white">
+          <Plus className="h-4 w-4" />
+        </span>
+      </summary>
+      <p className="border-t border-slate-100 px-5 pb-5 pt-4 leading-relaxed text-slate-600 sm:px-6">{item.a}</p>
+    </details>
+  );
+}
+
+/**
+ * FAQ accordion. `columns={2}` splits the questions into two independent columns on large
+ * screens (opening one never stretches its neighbour). `openFirst` shows the first answer.
+ */
+export function FAQList({ items, columns = 1, openFirst = false }: { items: FAQ[]; columns?: 1 | 2; openFirst?: boolean }) {
+  if (columns === 2) {
+    const half = Math.ceil(items.length / 2);
+    return (
+      <div className="grid items-start gap-3 lg:grid-cols-2 lg:gap-5">
+        {[items.slice(0, half), items.slice(half)].map((col, c) => (
+          <div key={c} className="space-y-3">
+            {col.map((item, i) => (
+              <FAQItem key={item.q} item={item} open={openFirst && c === 0 && i === 0} />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
-      {items.map((item) => (
-        <details
-          key={item.q}
-          className="group rounded-2xl bg-white p-5 ring-1 ring-slate-200 transition open:shadow-lg open:shadow-navy-900/5 open:ring-brand-500/30 sm:p-6"
-        >
-          <summary className="flex cursor-pointer items-center justify-between gap-4 text-[1.05rem] font-bold text-navy-900">
-            {item.q}
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ice-100 text-brand-500 transition group-open:rotate-45 group-open:bg-brand-500 group-open:text-white">
-              <Plus className="h-4 w-4" />
-            </span>
-          </summary>
-          <p className="mt-3 pr-10 leading-relaxed text-slate-600">{item.a}</p>
-        </details>
+      {items.map((item, i) => (
+        <FAQItem key={item.q} item={item} open={openFirst && i === 0} />
       ))}
     </div>
   );
