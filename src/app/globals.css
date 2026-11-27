@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy-950: #040c26;
+  --color-navy-900: #0a1a4a;
+  --color-navy-800: #0f2563;
+  --color-navy-700: #17337f;
+  --color-navy-600: #1e40a8;
+  --color-ice-50: #f3f8ff;
+  --color-ice-100: #e6f1fe;
+  --color-ice-200: #cfe4fd;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Long-form content (blog + legal pages) */
+.prose-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.prose-content p {
+  color: #334155;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.prose-content ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  color: #334155;
+  margin-bottom: 1rem;
+}
+.prose-content li {
+  margin-bottom: 0.35rem;
 }
