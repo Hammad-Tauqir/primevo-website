@@ -73,9 +73,9 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div className="mt-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-500 text-white shadow-xl shadow-brand-500/30">
               <service.icon className="h-7 w-7" />
             </div>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">{service.title}</h1>
-            <p className="mt-3 font-serif text-2xl italic text-cyan-300 sm:text-3xl">{service.tagline}</p>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{service.description}</p>
+            <h1 className="h-page mt-6 text-white">{service.title}</h1>
+            <p className="t-lead mt-3 font-medium text-cyan-300">{service.tagline}</p>
+            <p className="t-lead mt-5 max-w-2xl text-slate-300">{service.description}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href={`/book?service=${service.slug}`} className="btn-primary">
                 Book appointment <ArrowRight className="h-4 w-4" />
@@ -91,7 +91,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
           <Reveal immediate delay={150} className="rounded-3xl bg-white/[0.07] p-7 ring-1 ring-white/15 backdrop-blur-xl">
             <p className="text-sm text-slate-400">Starting at</p>
-            <p className="text-5xl font-extrabold tracking-tight text-white">{service.startingPrice}</p>
+            <p className="text-5xl font-semibold tracking-tight text-white">{service.startingPrice}</p>
             <div className="my-6 h-px bg-white/10" />
             <ul className="space-y-3 text-sm text-slate-300">
               {["Free initial consultation", "Upfront quote before we start", "In-office, phone or video"].map((t) => (
@@ -132,14 +132,14 @@ export default async function ServiceDetailPage({ params }: Props) {
                   i,
                 )}`}
               >
-                <span className="absolute right-6 top-5 text-5xl font-extrabold text-ice-100 transition group-hover:text-ice-200">
+                <span className="absolute right-6 top-5 text-5xl font-semibold text-ice-100 transition group-hover:text-ice-200">
                   0{i + 1}
                 </span>
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-ice-100 text-brand-500 transition group-hover:bg-brand-500 group-hover:text-white">
                   <CircleCheck className="h-6 w-6" />
                 </span>
-                <h3 className="relative mt-5 text-lg font-bold text-navy-900">{f.title}</h3>
-                <p className="relative mt-2 leading-relaxed text-slate-600">{f.desc}</p>
+                <h3 className="h-card relative mt-5 text-navy-900">{f.title}</h3>
+                <p className="t-body relative mt-2 text-slate-600">{f.desc}</p>
               </Reveal>
             ))}
           </div>
@@ -154,7 +154,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-500 text-white">
               <UserRound className="h-6 w-6" />
             </span>
-            <h2 className="mt-5 text-2xl font-extrabold text-navy-900">Who it’s for</h2>
+            <h2 className="h-block mt-5 text-navy-900">Who it’s for</h2>
             <ul className="mt-6 space-y-3">
               {service.audience.map((a) => (
                 <li key={a} className="flex items-center gap-3 rounded-xl bg-ice-50 px-4 py-3 font-medium text-navy-900">
@@ -167,12 +167,12 @@ export default async function ServiceDetailPage({ params }: Props) {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
               <FileText className="h-6 w-6 text-cyan-300" />
             </span>
-            <h2 className="mt-5 text-2xl font-extrabold">Documents checklist</h2>
+            <h2 className="h-block mt-5">Documents checklist</h2>
             <p className="mt-1 text-sm text-slate-400">Bring these to your appointment to speed things up.</p>
             <ul className="mt-6 space-y-3">
               {service.documents.map((d, i) => (
                 <li key={d} className="flex items-start gap-3 text-slate-200">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/10 text-xs font-bold text-cyan-300">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/10 text-xs font-semibold text-cyan-300">
                     {i + 1}
                   </span>
                   {d}
@@ -189,17 +189,17 @@ export default async function ServiceDetailPage({ params }: Props) {
           <div>
             <Reveal>
               <Eyebrow>FAQ</Eyebrow>
-              <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-navy-900">
+              <h2 className="h-section mt-5 text-navy-900">
                 Common <Accent>questions.</Accent>
               </h2>
             </Reveal>
             <Reveal delay={100} className="mt-8 rounded-3xl bg-gradient-to-br from-brand-500 to-navy-800 p-7 text-white">
               <CalendarCheck className="h-8 w-8 text-cyan-300" />
-              <p className="mt-4 text-xl font-bold">Ready to get started?</p>
-              <p className="mt-1 text-blue-100">Book a time that works for you.</p>
+              <p className="mt-4 text-xl font-semibold">Ready to get started?</p>
+              <p className="t-body mt-1 text-blue-100">Book a time that works for you.</p>
               <Link
                 href={`/book?service=${service.slug}`}
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy-900"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-navy-900"
               >
                 Book now <ArrowRight className="h-4 w-4" />
               </Link>
@@ -214,7 +214,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       {/* Other services */}
       <section className="border-t border-slate-200 py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
-          <h2 className="text-3xl font-extrabold tracking-tight text-navy-900">
+          <h2 className="h-section text-navy-900">
             Explore <Accent>other services</Accent>
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -225,7 +225,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <s.icon className="h-6 w-6 text-cyan-300" />
-                    <p className="mt-3 text-lg font-bold leading-tight text-white">{s.title}</p>
+                    <p className="mt-3 text-lg font-semibold leading-tight text-white">{s.title}</p>
                     <p className="mt-1 text-sm text-slate-300">{s.tagline}</p>
                   </div>
                   <span className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-navy-900 transition group-hover:rotate-45">

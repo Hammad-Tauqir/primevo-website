@@ -37,12 +37,12 @@ export default function AboutPage() {
             </div>
             <div className="card-glass absolute -bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl px-5 py-3.5">
               <Image src="/brand/mark.png" alt="" width={579} height={522} className="h-9 w-auto" />
-              <span className="text-sm font-bold text-navy-900">{site.tagline}</span>
+              <span className="text-sm font-semibold text-navy-900">{site.tagline}</span>
             </div>
           </Reveal>
           <div>
             <SectionHeading center={false} eyebrow="Our story" title="A one-stop office for" accent="life’s paperwork." />
-            <Reveal delay={100} className="mt-6 space-y-4 text-lg leading-relaxed text-slate-600">
+            <Reveal delay={100} className="t-lead mt-6 space-y-4 text-slate-600">
               <p>
                 {site.name} was founded with a simple idea: people and small businesses deserve expert help with taxes and
                 filings — without big-firm prices or being treated like a number.
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <div className="mt-10 grid grid-cols-2 gap-4">
               {stats.map((s, i) => (
                 <Reveal key={s.label} delay={i * 70} className="rounded-2xl bg-ice-50 p-5 ring-1 ring-ice-200">
-                  <p className="text-3xl font-extrabold tracking-tight text-navy-900">
+                  <p className="text-3xl font-semibold tracking-tight text-navy-900">
                     <CountUp value={s.value} />
                   </p>
                   <p className="mt-1 text-sm text-slate-600">{s.label}</p>
@@ -81,8 +81,8 @@ export default function AboutPage() {
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-500 text-white shadow-lg shadow-brand-500/30">
                   <v.icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-6 text-2xl font-extrabold text-white">{v.title}</h3>
-                <p className="mt-2 leading-relaxed text-slate-400">{v.desc}</p>
+                <h3 className="h-block mt-6 text-white">{v.title}</h3>
+                <p className="t-body mt-2 text-slate-400">{v.desc}</p>
               </Reveal>
             ))}
           </div>
@@ -99,7 +99,7 @@ export default function AboutPage() {
                   <Image src={m.photo} alt={m.name} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <h3 className="text-xl font-bold text-white">{m.name}</h3>
+                    <h3 className="h-card text-white">{m.name}</h3>
                     <p className="text-sm text-cyan-300">{m.role}</p>
                   </div>
                 </div>
@@ -119,7 +119,7 @@ export default function AboutPage() {
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ice-100 text-brand-500">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="font-bold text-navy-900">{c}</span>
+                  <span className="font-semibold text-navy-900">{c}</span>
                 </Reveal>
               );
             })}

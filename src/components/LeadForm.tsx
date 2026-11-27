@@ -43,10 +43,10 @@ export default function LeadForm({ variant, defaultService = "" }: { variant: Va
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
           <CircleCheck className="h-8 w-8" />
         </span>
-        <h3 className="mt-5 text-2xl font-extrabold text-navy-900">
+        <h3 className="h-block mt-5 text-navy-900">
           {variant === "booking" ? "Appointment request received!" : "Message sent!"}
         </h3>
-        <p className="mt-2 text-slate-600">
+        <p className="t-body mt-2 text-slate-600">
           Thank you for reaching out. A member of our team will contact you within one business day
           {variant === "booking" ? " to confirm your appointment." : "."}
         </p>

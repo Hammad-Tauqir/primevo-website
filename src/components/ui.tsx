@@ -12,7 +12,7 @@ import { testimonials, trustItems } from "@/data/content";
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${
+      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] ${
         dark ? "bg-white/10 text-cyan-300 ring-1 ring-white/15" : "bg-ice-100 text-brand-500 ring-1 ring-brand-500/15"
       }`}
     >
@@ -22,9 +22,9 @@ export function Eyebrow({ children, dark = false }: { children: React.ReactNode;
   );
 }
 
-/** Title where `accent` is rendered in an italic serif gradient. */
+/** Second half of a title. Rendered exactly like the rest of the heading (one font, one weight, one colour). */
 export function Accent({ children }: { children: React.ReactNode }) {
-  return <span className="font-serif font-normal italic tracking-normal text-gradient">{children}</span>;
+  return <>{children}</>;
 }
 
 export function SectionHeading({
@@ -46,13 +46,11 @@ export function SectionHeading({
     <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
       <h2
-        className={`mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl ${
-          dark ? "text-white" : "text-navy-900"
-        }`}
+        className={`h-section mt-5 ${dark ? "text-white" : "text-navy-900"}`}
       >
         {title} {accent && <Accent>{accent}</Accent>}
       </h2>
-      {subtitle && <p className={`mt-5 text-lg leading-relaxed ${dark ? "text-slate-300" : "text-slate-600"}`}>{subtitle}</p>}
+      {subtitle && <p className={`t-lead mt-5 ${dark ? "text-slate-300" : "text-slate-600"}`}>{subtitle}</p>}
     </Reveal>
   );
 }
@@ -119,10 +117,10 @@ export function PageHero({
               <Eyebrow>{eyebrow}</Eyebrow>
             </div>
           )}
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-navy-900 sm:text-6xl">
+          <h1 className="h-page mt-5 max-w-3xl text-navy-900">
             {title} {accent && <Accent>{accent}</Accent>}
           </h1>
-          {subtitle && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">{subtitle}</p>}
+          {subtitle && <p className="t-lead mt-6 max-w-2xl text-slate-600">{subtitle}</p>}
         </Reveal>
         {image && (
           <Reveal immediate delay={150} className="relative hidden lg:block">
@@ -180,10 +178,10 @@ export function CTASection({
         <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-cyan-400/25 blur-3xl" />
         <div className="relative grid gap-10 px-6 py-16 sm:px-14 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
-            <h2 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+            <h2 className="h-section text-white">
               {title} <Accent>{accent}</Accent>
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-slate-300">{subtitle}</p>
+            <p className="t-lead mt-5 max-w-xl text-slate-300">{subtitle}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
             <Link href="/book" className="btn-primary">
@@ -214,13 +212,13 @@ function FAQItem({ item, open = false }: { item: FAQ; open?: boolean }) {
       open={open}
       className="group rounded-2xl bg-white ring-1 ring-slate-200 transition hover:ring-brand-500/40 open:shadow-xl open:shadow-navy-900/[0.06] open:ring-brand-500/40"
     >
-      <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-[1.02rem] font-bold text-navy-900 sm:px-6">
+      <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-[1.02rem] font-semibold text-navy-900 sm:px-6">
         {item.q}
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ice-100 text-brand-500 transition duration-300 group-open:rotate-45 group-open:bg-brand-500 group-open:text-white">
           <Plus className="h-4 w-4" />
         </span>
       </summary>
-      <p className="border-t border-slate-100 px-5 pb-5 pt-4 leading-relaxed text-slate-600 sm:px-6">{item.a}</p>
+      <p className="t-body border-t border-slate-100 px-5 pb-5 pt-4 text-slate-600 sm:px-6">{item.a}</p>
     </details>
   );
 }
@@ -271,7 +269,7 @@ export function Testimonials() {
             subtitle="Individuals, families and business owners trust Primevo with the paperwork that matters most."
           />
           <Reveal delay={100} className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-5xl font-extrabold text-navy-900">4.9</p>
+            <p className="text-5xl font-semibold text-navy-900">4.9</p>
             <div>
               <Stars />
               <p className="mt-1 text-sm text-slate-500">Based on 200+ Google reviews</p>
@@ -288,11 +286,11 @@ export function Testimonials() {
               className="flex h-full flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5"
             >
               <Stars />
-              <blockquote className="mt-4 flex-1 text-[0.97rem] leading-relaxed text-slate-700">“{t.text}”</blockquote>
+              <blockquote className="t-body mt-4 flex-1 text-slate-700">“{t.text}”</blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
                 <Image src={t.avatar} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
                 <span>
-                  <span className="block font-bold text-navy-900">{t.name}</span>
+                  <span className="block font-semibold text-navy-900">{t.name}</span>
                   <span className="block text-sm text-slate-500">{t.role}</span>
                 </span>
               </figcaption>

@@ -44,7 +44,7 @@ export default function FAQPage() {
             {groups.map((g) => (
               <Reveal key={g.id} className="scroll-mt-32" as="div">
                 <div id={g.id} className="scroll-mt-32">
-                  <h2 className="mb-5 flex items-center gap-3 text-2xl font-extrabold text-navy-900">
+                  <h2 className="h-block mb-5 flex items-center gap-3 text-navy-900">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ice-100 text-brand-500">
                       <g.icon className="h-5 w-5" />
                     </span>

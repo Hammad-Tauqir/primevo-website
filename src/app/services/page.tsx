@@ -42,16 +42,16 @@ export default function ServicesPage() {
                   </span>
                   <span>
                     <span className="block text-xs text-slate-500">Starting at</span>
-                    <span className="block text-xl font-extrabold text-navy-900">{s.startingPrice}</span>
+                    <span className="block text-xl font-semibold text-navy-900">{s.startingPrice}</span>
                   </span>
                 </div>
               </Reveal>
 
               <Reveal delay={120}>
-                <p className="text-sm font-extrabold tracking-widest text-brand-500">0{i + 1} — SERVICE</p>
-                <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-navy-900">{s.title}</h2>
-                <p className="mt-2 font-serif text-2xl italic text-slate-500">{s.tagline}</p>
-                <p className="mt-5 leading-relaxed text-slate-600">{s.description}</p>
+                <p className="text-sm font-semibold tracking-widest text-brand-500">0{i + 1} — SERVICE</p>
+                <h2 className="h-section mt-3 text-navy-900">{s.title}</h2>
+                <p className="t-lead mt-2 font-medium text-brand-500">{s.tagline}</p>
+                <p className="t-lead mt-4 text-slate-600">{s.description}</p>
                 <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                   {s.features.map((f) => (
                     <li key={f.title} className="flex items-start gap-2.5 text-[0.95rem] font-medium text-navy-900">

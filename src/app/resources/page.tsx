@@ -31,9 +31,9 @@ export default function ResourcesPage() {
                 <Image src={featured.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
               </div>
               <div className="flex flex-col justify-center p-8 sm:p-12">
-                <span className="w-fit rounded-full bg-ice-100 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand-500">Featured · {featured.category}</span>
-                <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-navy-900 group-hover:text-brand-500 sm:text-4xl">{featured.title}</h2>
-                <p className="mt-4 text-lg text-slate-600">{featured.excerpt}</p>
+                <span className="w-fit rounded-full bg-ice-100 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-500">Featured · {featured.category}</span>
+                <h2 className="h-section mt-5 text-navy-900 group-hover:text-brand-500">{featured.title}</h2>
+                <p className="t-lead mt-4 text-slate-600">{featured.excerpt}</p>
                 <p className="mt-6 flex items-center gap-2 text-sm text-slate-500">
                   <Clock className="h-4 w-4" /> {formatDate(featured.date)} · {featured.readTime}
                 </p>
@@ -47,11 +47,11 @@ export default function ResourcesPage() {
                 <Link href={`/resources/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy-900/10">
                   <div className="relative h-60 overflow-hidden">
                     <Image src={p.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand-500 backdrop-blur">{p.category}</span>
+                    <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-500 backdrop-blur">{p.category}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-7">
-                    <h2 className="text-2xl font-extrabold tracking-tight text-navy-900 group-hover:text-brand-500">{p.title}</h2>
-                    <p className="mt-3 flex-1 text-slate-600">{p.excerpt}</p>
+                    <h2 className="h-block text-navy-900 group-hover:text-brand-500">{p.title}</h2>
+                    <p className="t-body mt-3 flex-1 text-slate-600">{p.excerpt}</p>
                     <div className="mt-6 flex items-center justify-between text-sm text-slate-500">
                       <span>
                         {formatDate(p.date)} · {p.readTime}

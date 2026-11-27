@@ -38,7 +38,7 @@ export default async function BookPage({ searchParams }: Props) {
                 <CalendarCheck className="h-6 w-6" />
               </span>
               <div>
-                <h2 className="text-2xl font-extrabold text-navy-900">Appointment details</h2>
+                <h2 className="h-block text-navy-900">Appointment details</h2>
                 <p className="text-sm text-slate-500">Takes less than a minute</p>
               </div>
             </div>
@@ -51,8 +51,8 @@ export default async function BookPage({ searchParams }: Props) {
           <aside className="space-y-5">
             <Reveal delay={100} className="relative overflow-hidden rounded-[2rem] bg-navy-950 p-8 text-white">
               <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500/40 blur-3xl" />
-              <h3 className="relative text-xl font-extrabold">What to expect</h3>
-              <ul className="relative mt-6 space-y-4 text-slate-300">
+              <h3 className="h-card relative">What to expect</h3>
+              <ul className="t-body relative mt-6 space-y-4 text-slate-300">
                 {[
                   "We confirm your appointment within one business day.",
                   "You receive a document checklist for your service.",
@@ -67,18 +67,18 @@ export default async function BookPage({ searchParams }: Props) {
             </Reveal>
             <Reveal delay={180} className="rounded-[2rem] bg-ice-50 p-7 ring-1 ring-ice-200">
               <Stars />
-              <p className="mt-3 leading-relaxed text-navy-900">“{quote.text}”</p>
+              <p className="t-body mt-3 text-navy-900">“{quote.text}”</p>
               <div className="mt-5 flex items-center gap-3">
                 <Image src={quote.avatar} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
                 <div>
-                  <p className="text-sm font-bold text-navy-900">{quote.name}</p>
+                  <p className="text-sm font-semibold text-navy-900">{quote.name}</p>
                   <p className="text-xs text-slate-500">{quote.role}</p>
                 </div>
               </div>
             </Reveal>
             <Reveal delay={240} className="rounded-[2rem] bg-white p-7 ring-1 ring-slate-200">
-              <h3 className="text-lg font-extrabold text-navy-900">Prefer to call?</h3>
-              <p className="mt-1 text-slate-600">Our team is happy to book for you over the phone.</p>
+              <h3 className="h-card text-navy-900">Prefer to call?</h3>
+              <p className="t-body mt-1 text-slate-600">Our team is happy to book for you over the phone.</p>
               <a href={`tel:${site.phoneHref}`} className="btn-primary mt-5">
                 <Phone className="h-4 w-4" /> {site.phone}
               </a>

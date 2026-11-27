@@ -33,8 +33,8 @@ export default async function PostPage({ params }: Props) {
           <Link href="/resources" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:underline">
             <ArrowLeft className="h-4 w-4" /> All resources
           </Link>
-          <p className="mt-8 w-fit rounded-full bg-ice-100 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand-500">{post.category}</p>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-navy-900 sm:text-5xl">{post.title}</h1>
+          <p className="mt-8 w-fit rounded-full bg-ice-100 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-500">{post.category}</p>
+          <h1 className="h-page mt-5 text-navy-900">{post.title}</h1>
           <p className="mt-5 flex items-center gap-2 text-slate-500">
             <Clock className="h-4 w-4" /> {formatDate(post.date)} · {post.readTime}
           </p>
